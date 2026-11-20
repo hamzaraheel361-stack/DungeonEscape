@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="DungeonEscape/DungeonEscape.vcxproj" Id="27c8e872-8d00-47ca-8e2e-3c3ebfcce624" />
+</Solution>
