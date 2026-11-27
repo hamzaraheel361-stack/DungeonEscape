@@ -713,7 +713,7 @@ void Player(char PlayerSprite[16][17], int x, int y)
 }
 
 void HeadsUpDisplay() {
-    char health[24] = "YOU ONLY HAVE ONE LIFE!";
+    char health[] = "ONE LIFE ONLY!";
     char score[6] = "SCORE";
     char moves[6] = "MOVES";
     char doors[13] = "DOORS STATUS";
@@ -731,7 +731,7 @@ void HeadsUpDisplay() {
 
 
 
-    myDrawText(340, 80, 10, health, RGB(255, 255, 255), RGB(32, 41, 56));
+    myDrawText(340, 80, 100, health, RGB(255, 255, 255), RGB(32, 41, 56));
     myRect(340, 110, 650, 123, RGB(226, 74, 67), RGB(226, 74, 67));
 
     myDrawText(750, 80, 20, score, RGB(255, 255, 255), RGB(32, 41, 56));
@@ -914,8 +914,8 @@ int main()
 
     int i = 2, j = 2;
     int PlayerPosX, PlayerPosY;
-    HeadsUpDisplay();
     MapDraw(Map, PlayerPosX, PlayerPosY);
+    HeadsUpDisplay();
     int STEPS = 0;
     char stepsText[20];
     int SCORE = 0;
