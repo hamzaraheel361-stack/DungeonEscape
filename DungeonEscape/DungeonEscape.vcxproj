@@ -139,7 +139,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp" />
+    <ClCompile Include="DungeonEscape.cpp" />
     <ClCompile Include="myconsole (1).cpp" />
     <ClCompile Include="mygraphics (1).cpp" />
   </ItemGroup>

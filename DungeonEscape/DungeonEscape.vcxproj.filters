@@ -15,14 +15,14 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="myconsole (1).cpp">
       <Filter>Resource Files</Filter>
     </ClCompile>
     <ClCompile Include="mygraphics (1).cpp">
       <Filter>Resource Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DungeonEscape.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
