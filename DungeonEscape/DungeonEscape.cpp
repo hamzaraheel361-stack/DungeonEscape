@@ -23,9 +23,6 @@ int BestMoves[4] = { 0, 0, 0, 0 };
    8 9 10 are for yellow red and green gates respectively
    11 is for traps
    */
-
-   //these are whole maps: /
-
 const int Level1[16][37] = {
     { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
     { 1, 0, 0, 0, 1, 4, 4, 4, 0, 0, 1, 6, 1, 0, 0, 0, 1, 0, 1, 0, 1, 4, 4, 4, 4, 0, 1, 2, 0, 4, 4, 4, 0, 0, 1, 0, 1 },
@@ -156,10 +153,6 @@ const char MapWalls4[16][17] = {
     "DDDDDDDDDDDDDDDD" };
 
 
-void MoveSound()//beep while moving
-{
-    Beep(600, 20);
-}
 
 void Win()
 {
@@ -1035,24 +1028,20 @@ void PlayLevel(int level)
         if (key == RIGHTKEY)
         {
             j += 1;
-            MoveSound();
 
         }
         else if (key == LEFTKEY)
         {
             j -= 1;
-            MoveSound();
         }
         else if (key == UPKEY)
         {
             i -= 1;
-            MoveSound();
 
         }
         else if (key == DOWNKEY)
         {
             i += 1;
-            MoveSound();
 
         }
         if (key == ESCKEY)
