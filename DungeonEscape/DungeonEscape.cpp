@@ -23,6 +23,9 @@ int BestMoves[4] = { 0, 0, 0, 0 };
    8 9 10 are for yellow red and green gates respectively
    11 is for traps
    */
+
+   //these are whole maps: /
+
 const int Level1[16][37] = {
     { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
     { 1, 0, 0, 0, 1, 4, 4, 4, 0, 0, 1, 6, 1, 0, 0, 0, 1, 0, 1, 0, 1, 4, 4, 4, 4, 0, 1, 2, 0, 4, 4, 4, 0, 0, 1, 0, 1 },
@@ -151,6 +154,12 @@ const char MapWalls4[16][17] = {
     "DDLLGGGGGGGGLLDD",
     "DDGGGGGGGGGGGGDD",
     "DDDDDDDDDDDDDDDD" };
+
+
+void MoveSound()//beep while moving
+{
+    Beep(600, 20);
+}
 
 void Win()
 {
@@ -842,6 +851,8 @@ void Player(char PlayerSprite[16][17], int x, int y)
     }
 }
 
+
+//this function shows the heads up display on the screen which includes score, moves , best moves , level no and lifes`
 void HeadsUpDisplay()
 {
     char health[] = "ONE LIFE ONLY!";
@@ -882,31 +893,12 @@ void HeadsUpDisplay()
 }
 
 
-void TrapAnimation(int x, int y)
-{
-    myRect(0, 150, 1860, 950,
-        RGB(120, 0, 0), RGB(120, 0, 0));
 
-    Sleep(100);
 
-    myRect(0, 150, 1860, 950,
-        RGB(200, 50, 0), RGB(200, 50, 0));
 
-    Sleep(100);
-
-    myRect(0, 150, 1860, 950,
-        RGB(0, 0, 0), RGB(0, 0, 0));
-
-    Sleep(150);
-
-    char message[] = "TRAP ACTIVATED!";
-    myDrawTextWithFont(550, 350, 150,
-        message,
-        RGB(255, 0, 0), RGB(0, 0, 0));
-
-    Sleep(500);
-}
-
+//The main function of our code that contains the logic of movement how the player is moving ,collision detection , 
+// contains all variants of the player sprite, detects if key is colleccted and opens the door, detects if the user
+//ended the game or fall into the trap 
 void PlayLevel(int level)
 {
     myRect(0, 0, 2000, 1200, RGB(14, 16, 28), RGB(14, 16, 28));
@@ -1043,18 +1035,25 @@ void PlayLevel(int level)
         if (key == RIGHTKEY)
         {
             j += 1;
+            MoveSound();
+
         }
         else if (key == LEFTKEY)
         {
             j -= 1;
+            MoveSound();
         }
         else if (key == UPKEY)
         {
             i -= 1;
+            MoveSound();
+
         }
         else if (key == DOWNKEY)
         {
             i += 1;
+            MoveSound();
+
         }
         if (key == ESCKEY)
             break;
@@ -1248,7 +1247,6 @@ void PlayLevel(int level)
             health = 0;
             died = true;
 
-            TrapAnimation(PlayerPosX, PlayerPosY);
             GAME = false;
         }
         if (Map[i][j] == 2)
@@ -1442,26 +1440,26 @@ void PlayLevel(int level)
             break;
         }
     }
-
-
-
-
 }
 
+
+//to create frame for the buttons and titles
 void Frame(int x1, int y1, int x2, int y2, COLORREF c, int t)
 {
-    myRect(x1, y1, x2, y1 + t, c, c);   // top
-    myRect(x1, y2 - t, x2, y2, c, c);   // bottom
-    myRect(x1, y1, x1 + t, y2, c, c);   // left
-    myRect(x2 - t, y1, x2, y2, c, c);   // right
+    myRect(x1, y1, x2, y1 + t, c, c);
+    myRect(x1, y2 - t, x2, y2, c, c);
+    myRect(x1, y1, x1 + t, y2, c, c);
+    myRect(x2 - t, y1, x2, y2, c, c);
 }
 
+
+
+//This function draws the background of the menu which contains walls on all sides of screen and the title of the game 
 void DrawMenuBackground()
 {
     COLORREF bg = RGB(14, 16, 28);
     myRect(0, 0, 1860, 960, bg, bg);
 
-    // stone border
     for (int x = 0; x < 1860; x += 48)
     {
         Walls(x, 0);
@@ -1473,16 +1471,13 @@ void DrawMenuBackground()
         Walls(1824, y);
     }
 
-    // gold frame   
     Frame(60, 60, 1800, 900, RGB(255, 190, 0), 4);
 
-    // title plaque
     myRect(430, 100, 1430, 280, bg, bg);
     Frame(430, 100, 1430, 280, RGB(255, 190, 0), 4);
     char title[] = "DUNGEON ESCAPE";
     myDrawTextWithFont(570, 150, 130, title, RGB(255, 190, 0), bg);
 
-    // footer: three short texts
     char h1[] = "UP/DOWN";
     char h2[] = "ENTER=PLAY";
     char h3[] = "ESC=EXIT";
@@ -1491,6 +1486,7 @@ void DrawMenuBackground()
     myDrawText(1060, 808, 30, h3, RGB(160, 166, 180), bg);
 }
 
+//Draws the buttons to select level 1 2 and 3
 void DrawMenuButtons(int selected)
 {
     for (int k = 1; k <= 3; k++)
@@ -1521,6 +1517,8 @@ void DrawMenuButtons(int selected)
 
     }
 }
+
+//Showss the entire menu
 
 int ShowMenu()
 {
@@ -1558,6 +1556,9 @@ int ShowMenu()
         }
     }
 }
+
+
+//Main of our whole game
 int main() {
 
     ShowWindow(GetConsoleWindow(), SW_MAXIMIZE);
